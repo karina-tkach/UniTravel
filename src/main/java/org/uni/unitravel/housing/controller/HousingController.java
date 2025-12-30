@@ -2,7 +2,7 @@ package org.uni.unitravel.housing.controller;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import org.uni.unitravel.housing.RegionInfoBookingApi;
+import org.uni.unitravel.integration.housing.RegionInfoBookingApi;
 import org.uni.unitravel.housing.dto.HousingDetailDto;
 import org.uni.unitravel.housing.dto.HousingSearchRequest;
 import org.uni.unitravel.housing.service.HousingService;

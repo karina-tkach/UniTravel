@@ -20,11 +20,10 @@ configurations {
     }
 }
 
-repositories {
-    mavenCentral()
-}
 
 dependencies {
+    implementation("com.github.outscraper:outscraper-java:v2.1.2")
+    implementation("org.json:json:20240303")
     //implementation("org.springframework.boot:spring-boot-starter-data-jdbc")
     implementation("org.springframework.boot:spring-boot-starter-data-jpa")
     implementation("org.springframework.boot:spring-boot-starter-flyway")

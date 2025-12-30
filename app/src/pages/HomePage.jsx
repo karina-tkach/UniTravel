@@ -1,5 +1,3 @@
-import {Link} from "react-router-dom"
-
 export default function HomePage() {
     return (
         <section className="relative w-full h-[90vh] flex items-center justify-start">
@@ -24,8 +22,7 @@ export default function HomePage() {
                     усе на UniTravel
                 </h1>
             </div>
-                <Link
-                    to="/offers"
+                <a href="/offers"
                     className="
     mt-6
     bg-[#345185]
@@ -40,7 +37,7 @@ export default function HomePage() {
   "
                 >
                     Почни подорож зараз
-                </Link>
+                </a>
             </div>
         </section>
     );

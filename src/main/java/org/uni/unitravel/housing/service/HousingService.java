@@ -7,7 +7,6 @@ import jakarta.persistence.PersistenceContext;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.uni.unitravel.housing.BookingApiClient;
 import org.uni.unitravel.housing.dto.HousingDetailDto;
 import org.uni.unitravel.housing.dto.HousingItemDto;
 import org.uni.unitravel.housing.dto.HousingSearchRequest;
@@ -16,6 +15,7 @@ import org.uni.unitravel.housing.model.HousingCache;
 import org.uni.unitravel.housing.model.HousingDetail;
 import org.uni.unitravel.housing.repository.HousingCacheRepository;
 import org.uni.unitravel.housing.repository.HousingDetailRepository;
+import org.uni.unitravel.integration.housing.BookingApiClient;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -29,6 +29,7 @@ public class HousingService {
     private final HousingCacheRepository cacheRepo;
     private final ObjectMapper objectMapper;
     private final HousingDetailRepository housingDetailRepo;
+    private final HousingDetailCacheService detailCacheService;
 
     @PersistenceContext
     private EntityManager em;
@@ -38,13 +39,15 @@ public class HousingService {
             HousingMapper mapper,
             HousingCacheRepository cacheRepo,
             ObjectMapper objectMapper,
-            HousingDetailRepository housingDetailRepo
+            HousingDetailRepository housingDetailRepo,
+            HousingDetailCacheService detailCacheService
     ) {
         this.bookingClient = bookingClient;
         this.mapper = mapper;
         this.cacheRepo = cacheRepo;
         this.objectMapper = objectMapper;
         this.housingDetailRepo = housingDetailRepo;
+        this.detailCacheService = detailCacheService;
     }
 
     @Transactional
@@ -68,7 +71,15 @@ public class HousingService {
         List<JsonNode> apiResults = bookingClient.search(req, pageNumber);
         List<HousingItemDto> results = new ArrayList<>();
         for (JsonNode node : apiResults) {
-            results.add(mapper.toDto(req, node, "BOOKING"));
+            HousingItemDto dto = mapper.toDto(req, node, "BOOKING");
+            results.add(dto);
+
+            HousingSearchRequest detailReq = new HousingSearchRequest(dto.getId(),
+                    null, null, null, null,
+                    req.getCheckIn(),
+                    req.getCheckOut(), null);
+
+            detailCacheService.cacheHotelDetailAsync(detailReq);
         }
 
 
@@ -119,6 +130,11 @@ public class HousingService {
 
 
         return result;
+    }
+
+    public HousingDetail getById(Long id) {
+        return housingDetailRepo.findByHousingIdAndProvider(id, "BOOKING")
+                .orElse(null);
     }
 
 

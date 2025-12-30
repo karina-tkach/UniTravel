@@ -28,14 +28,12 @@ export const fetchData = async ({
 
         const response = await fetch(url, options);
 
-        if (response.status === 200 || response.status === 201) {
+        if (response.status === 204 || response.status === 200 && response.headers.get("Content-Length") === "0") {
+            onSuccess?.();
+        } else if (response.status === 200 || response.status === 201) {
             const data = await response.json();
             onSuccess?.(data);
-        }
-        else if (response.status === 204) {
-            onSuccess?.();
-        }
-        else {
+        } else {
             onSuccess?.([]);
         }
     } catch (error) {

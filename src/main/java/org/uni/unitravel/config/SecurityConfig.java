@@ -35,8 +35,12 @@ public class SecurityConfig {
                         .requestMatchers("/api/housing/search").permitAll()
                         .requestMatchers("/api/housing/searchHotel").permitAll()
                         .requestMatchers("/api/transport/search").permitAll()
-                        .requestMatchers("/api/transport/search").permitAll()
+                        .requestMatchers("/api/places/search").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/transport/*").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/places/images/proxy").permitAll()
+                        .requestMatchers("/api/group-trips/search").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/group-trips/search/*").permitAll()
+
                         .anyRequest().authenticated()
                 )
                 .exceptionHandling(ex -> ex
